@@ -1,0 +1,180 @@
+# MASTER BUILD PROMPT: "KETO-KENYA RECOMP" — STATE-OF-THE-ART KENYAN BODY RECOMPOSITION, BUDGET & BIOMARKER MOBILE APP
+
+## 1. ROLE & PRODUCT OBJECTIVE
+Build a production-grade, mobile-first progressive web / mobile application (**Keto-Kenya Recomp**) designed for a **35-year-old Kenyan male (173 cm, 78 kg, currently carrying a mid-size potbelly, training 5 days/week)** whose primary goals are:
+1. **Body Recomposition at Weight Maintenance:** Hold ~78.0 kg while eliminating visceral abdominal fat (potbelly) and building upper-body V-taper muscle (lats, delts, chest, core) via **~2,450–2,525 kcal/day** and **145–160 g protein/day**.
+2. **Low Systemic Inflammation:** Grounded in Dr. Eric Berg’s core philosophy (insulin control, 7–10 cups/day non-starchy greens, electrolyte awareness, zero refined seed oils/sugars, natural Vitamin C from **guavas and lemons**).
+3. **6-Month Cumulative Income Tiering:** Automatically computes the user's monthly meal budget as **20% of 6-month cumulative income ÷ 6**, starting at **KES 10,000/month** (200 g/day non-keto low-carb baseline) and scaling up to a hard cap of **KES 50,000/month** (Optimal Kenyan "Healthy Keto" at 20–40 g net carbs/day).
+4. **Live Editable "What-If" Plate Simulator + Zone Alert Engine:** Users can add, delete, swap, or adjust exact gram portions of any food and instantly see real-time recalculations of Calories, Macros, Net Carbs, Ketogenic Status, Glycemic Impact, and Daily/Monthly KES Budget—triggering immediate visual & banner **Zone Alerts** whenever a nutritional or budgetary boundary is crossed.
+5. **Strict Evidence-First Supplementation Protocol:** Annual lab testing *before* any mineral supplementation; 4–6 week Kenyan food-first correction first; targeted bioavailable single-mineral supplements only on confirmed deficiency, complete with exact 2026 Kenyan diagnostic test names, practical realities, and KES costs.
+
+---
+
+## 2. STATE-OF-THE-ART MODERN UI/UX & AESTHETIC SYSTEM
+Design an ultra-modern, tactile, editorial food & performance-nutrition interface (inspired by Apple Health, Cronometer, and luxury culinary apps):
+* **Color Palette (Adaptive Dark "Obsidian Kitchen" & Light "Alabaster Market" modes — Default Dark):**
+  * Background Primary: `#0D110E` (Deep Obsidian Forest) | Surface Cards: `#161D18` with `1px solid rgba(255,255,255,0.08)` frosted glassmorphism (`backdrop-filter: blur(16px)`).
+  * Primary Brand Accent: `#10B981` (Avocado Emerald — Optimal Zone)
+  * Secondary Culinary Accent: `#F59E0B` (Turmeric Amber — Caution / Spice / Micronutrient Highlight)
+  * Alert / Zone Violation: `#EF4444` (Pilipili Crimson — Ketosis Broken / Budget Exceeded)
+  * Keto State Glow: `#06B6D4` (Electric Cyan — Active Fat-Adaptation / Ketosis)
+* **Typography:** Clean geometric sans (`Plus Jakarta Sans` or `Inter`) for UI/headers + `JetBrains Mono` (`tabular-nums`) for all gram weights, macros, net carbs, and `KES` currency figures so numbers align cleanly during live slider adjustments.
+* **Key Signature Design Features:**
+  1. **Dual Concentric Hero Rings (Top of Home Screen):**
+     * Outer Ring: **Calorie & Protein Recomp Lock** (~2,480 kcal / 150 g protein).
+     * Inner Ring: **Net Carb & Ketosis / Insulin Gauge** (dynamically shifts color: Cyan/Emerald inside tier cap -> Amber near ceiling -> Crimson if zone crossed).
+  2. **Sticky "Budget Pulse" Pill Bar:** Always displays `Daily Spend: KES XXX / KES XXX Cap` and `Projected Monthly: KES XX,XXX / KES XX,XXX`.
+  3. **Tactile Gram Stepper & Slider Cards:** Every food item in a meal has a sleek swipe-to-delete action, `[-10g] [Gram Pill] [+10g]` stepper, quick preset chips (`50g`, `100g`, `150g`, `200g`), and a live micro-badge showing `[Net Carbs | Protein | KES Cost]`.
+  4. **Appetizing Category Badges & SVG Culinary Icons:** Crisp minimal icons for *Kienyeji Greens*, *Organ Meats*, *Grass-Fed Cuts*, *Healthy Fats & Coconut*, *Tubers & Brown Ugali*, *Vitamin C (Guava/Lemon)*, and *5-Spice Blend*.
+  5. **Bottom Tab Navigation (5 Core Tabs):**
+     * `Plate` (Daily 3-Meal Plan + Live Editor & What-If Alerts)
+     * `Food Lab` (Searchable Local + International Database + Internet Fallback Lookup)
+     * `Tiers & Budget` (6-Month Income Calculator + 4-Tier Matrix + Shopping List Generator)
+     * `Labs & Minerals` (Annual Diagnostic Tests, Realities, Food-First & Supplement KES Costing)
+     * `Recomp & Gym` (5-Day V-Taper Workout Sync, Waist/Weight Tracker & Protocol Rotation)
+
+---
+
+## 3. INCOME TIERS & DIETARY PROTOCOL RULES
+Implement a dynamic **6-Month Cumulative Income Calculator**:
+* Formula: `Monthly_Food_Budget = MIN(50000, (Six_Month_Cumulative_Income * 0.20) / 6)`
+* `Daily_Food_Budget = Monthly_Food_Budget / 30`
+* Four structured tiers:
+  * **Tier 1 (KES 300,000–449,999 / 6-mo -> KES 10,000/mo | ~KES 333/day):**
+    * *Style:* Non-Keto Low-Carb Baseline | *Target:* **200 g Total Carbs/day** (~155–165 g Net Carbs) | **~2,450 kcal | 140–150 g Protein**.
+    * *Core Foods:* **NO OMENA.** Uses **small measured portions of Brown Ugali (*wimbi* / sorghum / whole-grain maize, 120–150 g cooked)**, soaked *ndengu/kamande/njahi*, *ngwaci* (sweet potato), *nduma* (arrowroot), eggs, chicken liver, *matumbo*, beef on bone, fermented *mala*, ***kunde*, *sagaa*, *managu*, *terere*, *sukuma wiki***, avocado, **65 ml coconut cream sachets**, **5 key spices**, **1 whole guava + 1 lemon daily**.
+  * **Tier 2 (KES 450,000–899,999 / 6-mo -> KES 20,000/mo | ~KES 667/day):**
+    * *Style:* Insulin-Tapered Low-Carb | *Target:* **100–120 g Total Carbs/day** (~75–95 g Net) | **~2,480 kcal | 150 g Protein**.
+    * *Core Foods:* Drops grains and daily legumes; keeps post-workout tubers (*ngwaci/nduma/matoke*), upgrades to whole tilapia, chicken thighs, beef stew, *mbuzi* (goat), *kunde & sagaa*, coconut milk/cream, butter/ghee, pumpkin seeds, 1 guava + 1 lemon.
+  * **Tier 3 (KES 900,000–1,499,999 / 6-mo -> KES 35,000/mo | ~KES 1,167/day):**
+    * *Style:* Cyclical Pre-Keto Bridge | *Target:* **50–75 g Total Carbs/day** (Rest days `<45 g` net; Heavy Lift days `~55–65 g` net) | **~2,480 kcal | 155 g Protein**.
+    * *Core Foods:* *Kienyeji* eggs, aged cheddar, full-fat Greek yogurt, Nile perch/tilapia, *mbuzi* ribs, ox liver, macadamia nuts, broccoli/cauliflower + *kunde/sagaa*, coconut cream, ghee, 1 small guava + 1–2 lemons.
+  * **Tier 4 (KES 1,500,000+ / 6-mo -> Capped at KES 50,000/mo | ~KES 1,667/day):**
+    * *Style:* Optimal Kenyan "Healthy Keto" (Dr. Berg Adapted) | *Target:* **20–40 g Net Carbs/day** (`<55 g` Total Carbs) | **~2,500 kcal | 155 g Protein | ~195 g Fat**.
+    * *Core Foods:* Full ketosis + 7–10 cups/day greens (*sagaa, kunde, managu, sukuma*, broccoli, cauliflower, courgette, spinach), grass-fed beef ribeye/sirloin, *mbuzi* chops, Nile perch, *kienyeji* eggs, Hass avocados, EVOO, grass-fed ghee, coconut cream, macadamia nuts, **1–2 lemons + 75–85 g raw guava** (~6–8 g net carbs combined, >200 mg Vitamin C).
+
+---
+
+## 4. INTERACTIVE "WHAT-IF" EDITOR & ZONE CROSSING ALERT ENGINE
+Build a reactive calculation state (`recalculateDayState(meals, activeTier)`) that runs instantaneously on every add, delete, swap, or gram change:
+
+### Real-Time Zone Alert Rules (Must Trigger Live Banners, Haptic-Style Shake/Pulse & Smart Swap Drawer):
+1. **Ketogenic & Net-Carb Zone Alerts (Critical in Tiers 3 & 4; Advisory in Tiers 1 & 2):**
+   * *Example Simulation:* User adds **150 g cooked White Ugali** (+180 kcal, +38 g total carbs, +36.5 g net carbs, GI ~78, +KES 14).
+   * *In Tier 4 (20–40 g Net Carb Cap):* Immediately triggers **RED ALERT — "KETOSIS BROKEN & INSULIN SPIKE"**:
+     * Shows exact delta: `Net Carbs jumped +36.5 g (Total: 66.5 g vs 40 g Cap)`.
+     * Warns: `"150 g White Ugali triggers an insulin surge that halts abdominal fat oxidation and exits nutritional ketosis for ~24–36 hours."`
+     * Offers 1-tap **"Smart Kenyan Swap"**: Swap to `150 g Cauliflower Mash + 1 tbsp Ghee` (-33 g net carbs, restores Keto Zone) or `150 g Sautéed Courgette & Sagaa in Coconut Cream`.
+   * *In Tier 1 (200 g Carb Cap):* Triggers **AMBER ALERT — "REFINED GLYCEMIC SPIKE"**:
+     * Warns: `"White Ugali has low fiber and a high glycemic index (GI ~78), promoting potbelly fat storage."`
+     * Offers 1-tap **"Smart Swap"**: Swap to `150 g Brown Ugali (Wimbi/Sorghum)` (+3.5 g fiber, magnesium boost, steadier insulin).
+2. **Caloric Recomposition Corridor Alert (All Tiers — Target ~2,450–2,525 kcal):**
+   * `< 2,150 kcal`: **AMBER ALERT — "MUSCLE CATABOLISM RISK"** (too steep a deficit compromises 78 kg retention & V-taper muscle).
+   * `> 2,750 kcal`: **AMBER/RED ALERT — "POTBELLY SURPLUS RISK"** (surplus threatens visceral fat gain).
+3. **Protein Floor Alert (All Tiers):**
+   * `< 135 g/day`: **AMBER ALERT — "BELOW V-TAPER PROTEIN FLOOR (1.73 g/kg)"** -> Suggests adding `+2 eggs` (+KES 30) or `+100 g chicken liver` (+KES 35).
+4. **Budget Cap Crossing Alert (All Tiers):**
+   * `Daily_Spend > Daily_Food_Budget` (or `Projected_Monthly > Monthly_Food_Budget`): Triggers **RED BUDGET ALERT — "TIER BUDGET EXCEEDED (+KES XX/day | +KES X,XXX/mo)"**, showing which item drove the spike and offering cheaper local *marikiti* swaps (e.g., Nile perch -> Chicken liver / Beef on bone).
+5. **Anti-Inflammatory & Vitamin C Check:**
+   * Flags any manually added seed oil (*salad/corn/soy oil*), sugar, wheat (*chapati/mandazi*), or missing daily **Guava/Lemon** (`"Natural Vitamin C < 150 mg today — Add 1 Guava + 1 Lemon"`).
+
+---
+
+## 5. ELABORATE PRE-SEEDED FOOD DATABASE (KENYAN + LOCALLY AVAILABLE INTERNATIONAL)
+Seed the local SQLite / IndexedDB store with **at least 65+ richly detailed foods** (per 100 g edible cooked/raw state as specified, with `kcal`, `protein_g`, `fat_g`, `carbs_g`, `fiber_g`, `net_carbs_g`, `gi_rating`, `vit_c_mg`, `magnesium_mg`, `potassium_mg`, `zinc_mg`, `iron_mg`, `calcium_mg`, `price_kes_per_kg_marikiti`, `price_kes_per_kg_supermarket`, `category`, `is_keto_safe`, `is_anti_inflammatory`).
+
+**Mandatory Seeded Categories & Key Items (Strictly NO Omena):**
+* **Kenyan *Kienyeji* & Cruciferous Greens:**
+  * *Sagaa* / Spider Plant (boiled/sautéed): ~35 kcal, 3.8 g P, 3.2 g fiber, ~2.0 g net carbs | High Fe, Ca, Vit A/C | ~KES 80–120/kg (*marikiti* bunch KES 30–40).
+  * *Kunde* / Cowpea Leaves: ~38 kcal, 4.2 g P, 3.5 g fiber, ~2.2 g net carbs | High Folate, K, Mg | ~KES 80–120/kg.
+  * *Managu* (African Nightshade), *Terere* (Amaranth), *Sukuma Wiki* (Kale), Spinach, Green Cabbage, Broccoli, Cauliflower, Courgette (Zucchini), Cucumber, Lettuce/Rocket, Tomatoes, Red Onions.
+* **Cooking Additives (Explicitly Budgeted in Every Tier):**
+  * **Coconut Cream (UHT 24% fat, e.g., Kara/Aryuva 65 ml sachet or 400 ml tin):** ~230 kcal, 2.3 g P, 24 g F, 3 g net carbs | ~KES 1,075/kg (65 ml sachet = KES 70–75; 400 ml tin = KES 270–400).
+  * **Coconut Milk (17% fat):** ~185 kcal, 2 g P, 18 g F, 2.5 g net carbs | ~KES 700/kg (400 ml tin = KES 275–350).
+  * **The 5 Key Anti-Inflammatory Spices ("Kenyan Recomp 5-Spice Blend" — budgeted at ~KES 15–25/day across tiers):**
+    1. *Manjano* (Turmeric powder/root) — Curcumin anti-inflammatory.
+    2. *Tangawizi* (Fresh Ginger) — Digestion, thermogenesis, joint recovery.
+    3. *Kitunguu Saumu* (Fresh Garlic) — Allicin, cardiovascular & insulin support.
+    4. *Dhania* (Fresh Coriander leaves/seeds) — Heavy metal & oxidative clearance.
+    5. *Pilipili Manga* (Black Pepper) — Piperine (increases curcumin bioavailability by 2,000%).
+    *(Plus iodized sea salt & optional fresh chili).*
+* **Fats & Oils (Zero Industrial Seed Oils):** Rendered Beef Tallow (*mafuta ya ng'ombe*, KES 150–250/kg), Grass-Fed Ghee (KES 1,400–1,800/kg), Butter, Cold-Pressed Virgin Coconut Oil (KES 950–1,300/L), Extra Virgin Olive Oil (KES 1,800–2,400/L), Hass Avocado (KES 120–180/kg; ~KES 25–40 each).
+* **Proteins (Kenyan & Locally Available International):**
+  * *Budget / All-Tier Heroes:* Standard Eggs (KES 430–465/tray of 30; ~KES 15/egg), *Kienyeji* Eggs (KES 25–30/egg), Chicken Liver (KES 270–420/kg), Beef *Matumbo* / Tripe (KES 450/kg), Beef on Bone (KES 750–780/kg), Ox Liver (KES 800–860/kg).
+  * *Mid-to-Upper Tier:* Whole Tilapia (KES 600–700/kg), Chicken Thighs/Drumsticks/Whole Capon (KES 430–650/kg), Goat/*Mbuzi* (KES 850–980/kg), Grass-Fed Beef Sirloin/Ribeye/Mince (KES 950–1,450/kg), Nile Perch Fillet (KES 1,100–1,450/kg), Atlantic Salmon / Imported Mackerel (KES 2,500–3,800/kg).
+* **Dairy, Nuts & Seeds:** Fermented *Mala* (KES 140–170/L), Unsweetened Full-Fat Greek Yogurt (KES 450–650/500g), Aged Cheddar / Feta (KES 1,600–2,200/kg), Kenyan Macadamia Nuts (KES 1,400–1,800/kg), Raw Pumpkin Seeds (*mbegu za malenge*, KES 700–950/kg), Roasted Groundnuts (KES 320–400/kg), Chia Seeds (KES 850–1,200/kg).
+* **Whole Carbs & Swaps (Tiers 1–3 + Alert Reference):**
+  * **Brown Ugali (*Wimbi* / Finger Millet or Sorghum or Whole-Meal Maize, cooked):** ~115 kcal, 3.0 g P, 23 g carbs, 2.8 g fiber (**~20.2 g net carbs**), Medium GI (~55) | ~KES 90–120/kg dry flour (~KES 12–16 per 150 g cooked).
+  * **White Ugali (Refined Sifted Maize Meal, cooked — Comparison/Alert Reference):** ~122 kcal, 2.5 g P, 26 g carbs, 1.0 g fiber (**~25 g net carbs/100g** -> **37.5 g net carbs per 150 g**), High GI (~78) | ~KES 75–90/kg dry (~KES 12–14 per 150 g cooked).
+  * Boiled *Ngwaci* (Sweet Potato), Boiled *Nduma* (Arrowroot), Boiled Green *Matoke*, Soaked/Cooked *Ndengu*, *Kamande*, *Njahi*.
+* **Natural Vitamin C Fruits:**
+  * **Raw Guava (with skin/seeds):** ~68 kcal, 2.6 g P, 14.3 g carbs, 5.4–8.6 g fiber (**~6–8.9 g net carbs/100 g**), **~215–228 mg Vitamin C**, **417 mg Potassium** | ~KES 100–150/kg (~KES 15–25 per fruit).
+  * **Fresh Lemon (juice/whole):** ~29 kcal, 6–7 g net carbs/100 g (~2 g net carbs per whole lemon squeezed), **~35–53 mg Vitamin C** | ~KES 10–20 each.
+
+---
+
+## 6. INTERNET PRICE SYNC & LIVE MISSING-FOOD WEB LOOKUP
+Build an intelligent hybrid data layer (`FoodRepository`):
+1. **Offline-First Core:** Reads instantly from local IndexedDB/SQLite so meal editing works seamlessly anywhere in Kenya without mobile data.
+2. **Periodic Market Price Sync (Background Worker):** Whenever `navigator.onLine === true` and `last_price_sync > 7 days`, prompt or silently sync updated Kenyan market price indices (supermarket vs. *marikiti* / county market benchmarks) and log the timestamp (`Prices Updated: Dec 2026`).
+3. **Live Web Lookup Fallback (Missing Food Resolver):**
+   * If a user searches for a food not in the local database (e.g., *"Ostrich steak"*, *"Cassava boiled"*, *"Kenyan Mrenda"*, *"MCT Oil"*, *"Pork belly"*), show a sleek **"Search Web & Kenyan Markets for '[Food Name]'"** button.
+   * When tapped, call a grounded LLM/Web Search endpoint (Gemini API with Google Search Grounding) using a structured JSON extraction prompt to retrieve:
+     * Nutrients per 100 g (kcal, protein, fat, total carbs, fiber, net carbs, estimated GI, Vit C, Mg, K, Zn, Fe, Ca).
+     * Estimated Kenyan retail/market price in **KES per kg / unit**.
+   * Display the result with a **"Web-Verified (Review & Save)"** badge, let the user tweak any number if needed, and save it permanently into their local Food Database.
+
+---
+
+## 7. PRE-LOADED 7-DAY MEAL TEMPLATES (UPDATED PREFERENCES)
+Initialize all 4 tiers with complete 7-day (3 meals/day) Kenyan templates obeying:
+* **Zero *omena*.**
+* **Tier 1** uses **120–150 g Brown Ugali (*wimbi*/sorghum)** in dinner slots alongside eggs, chicken liver, *matumbo*, beef on bone, and soaked *ndengu/kamande* to keep protein at 140–150 g/day on KES 10,000/month.
+* **All Tiers** feature rotated ***kunde*, *sagaa*, *managu*, *terere*, and *sukuma wiki*** cooked with **coconut cream/milk** (or ghee/tallow) and the **5 key spices** (`~KES 20/day` spices + `~KES 25–75/day` coconut cream allocated directly in the tier daily budget total), plus **daily guava + lemon**.
+
+---
+
+## 8. DETAILED DIAGNOSTIC TESTING, DEFICIENCY REALITIES & SUPPLEMENT PROTOCOL MODULE
+Build a dedicated **`Labs & Minerals` Tab** implementing the strict **"Test First -> Food First -> Supplement Only If Confirmed"** medical/nutritional state machine:
+
+### A. Annual Fasting Blood Panel & Exact 2026 Kenyan Lab Costs (KES)
+Display a clean checklist of exact tests available at major Kenyan diagnostics (e.g., Pathologists Lancet Kenya, Eumake, Nairobi Hospital, Aga Khan, Nutri Health, Labtest Zote, public/KNH clinics):
+
+| Biomarker / Test | Exact Kenyan Lab Name & Sample | 2026 Est. Kenyan Cost (KES) | Practical Kenyan Lab Reality & Prep Rules |
+| :--- | :--- | :--- | :--- |
+| **Electrolytes (K+, Na+, Cl-) + Kidney** | **UEC (Urea, Electrolytes & Creatinine)** *(or individual Serum K+/Na+)* | **KES 1,500 – 2,500** *(individual K+: ~KES 700)* | Same-day results (2–3 hrs). Dehydration or intense gym training right before draw skews results; hydrate with plain water only. |
+| **Magnesium** | **Magnesium, Serum** | **KES 900 – 1,500** | **Crucial Reality:** Most Kenyan labs only offer *Serum* Magnesium (not RBC Magnesium). Because <1% of body Mg is in serum, "low-normal" serum Mg (<0.75 mmol/L) paired with cramps/poor sleep warrants dietary Mg boost. |
+| **Calcium** | **Corrected Calcium (incl. Albumin)** *(avoid total-only if possible)* | **KES 1,200 – 1,700** | Total Calcium (~KES 750–1,200) can look falsely low/high if albumin shifts; always request Albumin-Corrected Calcium. |
+| **Iron Storage** | **Serum Ferritin + Full Haemogram (CBC)** | **Ferritin: KES 3,250 – 4,000** \| **CBC: KES 500 – 1,500** | **Reality:** Ferritin is an acute-phase protein—do NOT test while sick/inflamed or right after heavy eccentric leg day (falsely elevates Ferritin). |
+| **Zinc** | **Zinc, Serum/Plasma** *(Metal-Free Tube)* | **KES 4,200 – 4,800** *(premium labs up to KES 7,250)* | **Strict Prep Reality:** Avoid all fish/seafood for **72 hours** prior; lab must use a trace-element/metal-free tube (White or Royal Blue top). Turnaround: 1–4 days. |
+| **Vitamin D** *(Context)* | **25-OH Vitamin D** | **KES 4,250 – 5,500** | Same-day (2–3 hrs). Despite Kenyan equator sun, indoor office workers frequently test <30 ng/mL. |
+| **Inflammation & Metabolic** *(Context)* | **Quantitative CRP (hs-CRP) + Fasting Insulin + Lipid Profile** | **CRP: KES 600–2,000 \| Insulin: ~KES 3,500 \| Lipids: ~KES 2,500–3,500** | 10–12 hr fast required for Insulin & Triglycerides. Track `hs-CRP < 1.0 mg/L` and `TG:HDL < 1.5` for potbelly/inflammation resolution. |
+| **Total Annual Core Mineral + Metabolic Bundle** | *Full Annual Audit* | **~KES 10,850 – 15,200** *(Core mineral-only subset: ~KES 9,850–13,500)* | App tracks last test date and reminds user once every 365 days. |
+
+### B. Interactive Deficiency Severity Workflow & Supplement Cost Engine
+User inputs their lab values; the app classifies each mineral into **Optimal**, **Mild/Borderline Deficiency**, or **Confirmed Clinical Deficiency** and unlocks the exact protocol:
+* **Rule 1 (Optimal):** Supplement status = **LOCKED (`KES 0/mo`)**. Displays food maintenance targets.
+* **Rule 2 (Mild/Borderline):** Launches a **6-Week Kenyan Dietary-First Timer** (no pills yet):
+  * *Low Mg:* +40 g pumpkin seeds + 30 g macadamias + 4 cups *kunde/sagaa* daily (+KES 55–85/day).
+  * *Low K+:* +8–10 cups *sagaa/kunde/managu/sukuma* + 1 avocado + 1 guava + sea salt (+KES 60–90/day).
+  * *Low Zn:* +250 g beef/*mbuzi* 5x/wk + 150 g liver 2x/wk + 30 g pumpkin seeds.
+  * *Low Ferritin/Fe:* +200 g ox/chicken liver 2–3x/wk paired with **fresh lemon/guava** (keep tea/coffee 90 min away!).
+* **Rule 3 (Confirmed Clinical Deficiency OR Unresolved After 6-Week Food Trial):** Unlocks **Time-Bound Bioavailable Supplementation (8–12 Weeks -> Re-Test -> Taper)** with real 2026 Kenyan pharmacy pricing (MYDAWA / Goodlife benchmarks):
+  * **Magnesium Bisglycinate / Glycinate (200–400 mg elemental/night):** *Natural Factors Bisglycinate 120s* (**KES 1,922–3,096**, ~KES 16–26/cap) or *NOW Mag Glycinate 180s* (**KES 3,471–5,756**). **Reality:** Avoid cheap Magnesium Oxide (4% absorption, causes diarrhea).
+  * **Zinc Picolinate / Bisglycinate (15–30 mg/day with meal):** *Natures Aid Zinc Picolinate 30s* (**KES 1,491**, ~KES 50/day) or *Jamieson Zinc 25 mg 100s* (**KES 1,373**, ~KES 14/day). **Reality:** Cap at 8–12 weeks so copper isn't depleted.
+  * **Potassium Citrate (Only if clinically hypokalemic & cleared by physician):** *Natural Factors Potassium Citrate 99 mg 90s* (**KES 1,700**, ~KES 19/tab) — **Warning Reality:** 99 mg pills are tiny compared to the 4,700 mg/day requirement; whole Kenyan greens (*sagaa/kunde/managu*) and avocado remain 10x–20x more potent and cheaper than pills.
+  * **Gentle Iron Bisglycinate (Only on confirmed low Ferritin/Anemia):** *Ferroglobin/Chelated Iron Bisglycinate 30s* (**KES 1,530–2,800**) taken every other morning with lemon water. **Warning:** Never supplement iron blindly; excess iron drives systemic inflammation.
+  * **Cost Integration:** Any active approved supplement automatically adds its amortized daily/monthly cost (`KES/day`) as a separate **"Medical Repletion Ledger"** alongside (or toggle-included in) the user's monthly budget view.
+
+---
+
+## 9. TECHNICAL ARCHITECTURE & DELIVERABLES TO GENERATE
+Generate the complete, runnable application with clean modular code:
+1. **Frontend Stack:** React + TypeScript + Tailwind CSS + Framer Motion (smooth ring animations, drawer transitions, alert pulses) + Lucide Icons, structured as a mobile-first PWA (max-width 430px centered mobile frame on desktop, full-bleed native feel on mobile).
+2. **State & Persistence:** Local-first storage (`localStorage` / `IndexedDB` wrapper) pre-seeded with the 65+ Kenyan & international foods, all 4 full 7-day meal plans (zero *omena*, featuring brown ugali, *kunde*, *sagaa*, coconut cream, 5 spices, guava, lemon), user biometric profile (35yo, 173 cm, 78 kg), and lab records.
+3. **Key Interactive Views to Build Completely (No Stubs):**
+   * `PlateView`: Active tier selector, Dual Calorie/Keto Rings, Budget Pulse bar, 3 expandable meal cards with swipe/delete, gram steppers, **"Add Food / Test '150g White Ugali'"** quick simulator drawer, and live **Zone Crossing Alert Banner** with 1-tap smart swaps.
+   * `FoodLabView`: Filterable food database (Kenyan Indigenous, Proteins, Fats/Coconut/Spices, Tubers/Ugali, Vit C Fruits), live **Internet Fallback Lookup** hook (with realistic simulated fallback + pluggable Gemini Grounded Search API service), and **"Sync Latest Market Prices"** button.
+   * `BudgetTierView`: Interactive **6-Month Cumulative Income Slider/Input** (KES 300k to KES 2M+), auto-mapping to the 20% monthly budget (KES 10k to KES 50k cap), tier comparison cards, and auto-generated weekly Kenyan *Marikiti* + Supermarket shopping list (explicitly itemizing coconut cream & the 5 spices).
+   * `LabsMineralsView`: Interactive Annual Lab Test entry & checklist (with exact 2026 KES prices & prep warnings), automated Deficiency Classifier (Optimal / Food-First 6-Wk Timer / Targeted Bioavailable Supplement Unlock with KES cost calculator).
+   * `RecompGymView`: 5-day V-taper training schedule synced to meal timing, daily weight (~78 kg lock) & Sunday waist circumference logger, and 8–12 week protocol rotation tracker.

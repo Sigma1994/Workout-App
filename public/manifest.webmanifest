@@ -1,0 +1,10 @@
+{
+  "name": "Keto-Kenya Recomp",
+  "short_name": "KetoKenya",
+  "description": "Kenyan body recomposition, 6-month income-tiered meal planner, live What-If plate simulator, and biomarker & mineral protocol.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D110E",
+  "theme_color": "#0D110E",
+  "orientation": "portrait-primary"
+}

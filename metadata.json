@@ -1,0 +1,6 @@
+{
+  "name": "Keto-Kenya Recomp",
+  "description": "Kenyan body recomposition, 6-month income-tiered meal planner, live What-If plate simulator, and evidence-first biomarker & mineral protocol.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
