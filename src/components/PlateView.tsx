@@ -9,12 +9,13 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronUp,
-  Flame,
   Info,
+  LayoutList,
   Minus,
   Plus,
   RotateCcw,
   Search,
+  SlidersHorizontal,
   Sparkles,
   Trash2,
   X,
@@ -108,6 +109,9 @@ export function PlateView({
   onOpenFoodDictionary,
   onNextPhase,
 }: PlateViewProps) {
+  const [viewMode, setViewMode] = useState<"snapshot" | "detailed">("snapshot");
+  const [editingItemId, setEditingItemId] = useState<string | null>(null);
+  const [showAllAlertsInSnapshot, setShowAllAlertsInSnapshot] = useState(false);
   const [expandedMeals, setExpandedMeals] = useState<Record<MealSlot, boolean>>({
     breakfast: true,
     lunch: true,
@@ -283,7 +287,38 @@ export function PlateView({
             </button>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div
+              role="group"
+              aria-label="Plate layout mode"
+              className="flex items-center gap-1 p-1 rounded-xl bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.07]"
+            >
+              <button
+                type="button"
+                onClick={() => setViewMode("snapshot")}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 min-h-[34px] ${
+                  viewMode === "snapshot"
+                    ? "bg-white dark:bg-[#0D110E] text-[#111612] dark:text-[#F3F6F4] shadow-xs"
+                    : "text-[#4E5D52] dark:text-[#A3B1A7]"
+                }`}
+              >
+                <LayoutList className="w-3.5 h-3.5 text-[#10B981]" />
+                <span>Snapshot</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("detailed")}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 min-h-[34px] ${
+                  viewMode === "detailed"
+                    ? "bg-white dark:bg-[#0D110E] text-[#111612] dark:text-[#F3F6F4] shadow-xs"
+                    : "text-[#4E5D52] dark:text-[#A3B1A7]"
+                }`}
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#0891B2] dark:text-[#06B6D4]" />
+                <span>Full Details</span>
+              </button>
+            </div>
+
             {activeTierId === 3 && (
               <button
                 type="button"
@@ -483,28 +518,20 @@ export function PlateView({
           </div>
 
           {/* Quick Food & Off-Plan Meal Bar */}
-          <div className="rounded-3xl p-5 bg-white dark:bg-[#161D18] border border-black/[0.08] dark:border-white/[0.08] space-y-3.5">
-            <div>
-              <div className="text-sm font-bold text-[#111612] dark:text-[#F3F6F4]">
-                Plate Tools &amp; Sudden Off-Plan Meals
-              </div>
-              <p className="text-xs text-[#4E5D52] dark:text-[#A3B1A7] mt-0.5 leading-relaxed">
-                Snap a plate/receipt or speak Swahili/English for a lunch date or sudden snack.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5">
+          {viewMode === "snapshot" ? (
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setOffProtocolOpen(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#10B981] text-[#05140D] hover:bg-[#0EA572] transition-colors min-h-[42px] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#10B981] text-[#05140D] hover:bg-[#0EA572] transition-colors min-h-[42px] whitespace-nowrap"
               >
                 <Camera className="w-3.5 h-3.5" />
-                <span>Off-Plan Meal (Photo / Voice)</span>
+                <span>Off-Plan Meal</span>
               </button>
               <button
                 type="button"
                 onClick={() => openAddDrawer("dinner")}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-black/[0.05] dark:bg-white/[0.06] text-[#111612] dark:text-[#F3F6F4] hover:border-[#10B981] border border-transparent transition-colors min-h-[42px] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#161D18] border border-black/[0.08] dark:border-white/[0.08] text-[#111612] dark:text-[#F3F6F4] hover:border-[#10B981] transition-colors min-h-[42px] whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Food</span>
@@ -513,26 +540,132 @@ export function PlateView({
                 <button
                   type="button"
                   onClick={onOpenFoodDictionary}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-black/[0.05] dark:bg-white/[0.06] text-[#111612] dark:text-[#F3F6F4] hover:border-[#10B981] border border-transparent transition-colors min-h-[42px] whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#161D18] border border-black/[0.08] dark:border-white/[0.08] text-[#111612] dark:text-[#F3F6F4] hover:border-[#10B981] transition-colors min-h-[42px] whitespace-nowrap"
                 >
                   <BookOpen className="w-3.5 h-3.5 text-[#06B6D4]" />
                   <span>Food Dictionary</span>
                 </button>
               )}
             </div>
-          </div>
+          ) : (
+            <div className="rounded-3xl p-5 bg-white dark:bg-[#161D18] border border-black/[0.08] dark:border-white/[0.08] space-y-3.5">
+              <div>
+                <div className="text-sm font-bold text-[#111612] dark:text-[#F3F6F4]">
+                  Plate Tools &amp; Sudden Off-Plan Meals
+                </div>
+                <p className="text-xs text-[#4E5D52] dark:text-[#A3B1A7] mt-0.5 leading-relaxed">
+                  Snap a plate/receipt or speak Swahili/English for a lunch date or sudden snack.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setOffProtocolOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#10B981] text-[#05140D] hover:bg-[#0EA572] transition-colors min-h-[42px] whitespace-nowrap"
+                >
+                  <Camera className="w-3.5 h-3.5" />
+                  <span>Off-Plan Meal (Photo / Voice)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAddDrawer("dinner")}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-black/[0.05] dark:bg-white/[0.06] text-[#111612] dark:text-[#F3F6F4] hover:border-[#10B981] border border-transparent transition-colors min-h-[42px] whitespace-nowrap"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Food</span>
+                </button>
+                {onOpenFoodDictionary && (
+                  <button
+                    type="button"
+                    onClick={onOpenFoodDictionary}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-black/[0.05] dark:bg-white/[0.06] text-[#111612] dark:text-[#F3F6F4] hover:border-[#10B981] border border-transparent transition-colors min-h-[42px] whitespace-nowrap"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-[#06B6D4]" />
+                    <span>Food Dictionary</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* Zone Alert Banners */}
           {alerts.length === 0 ? (
-            <div className="rounded-3xl p-5 bg-[#10B981]/10 border border-[#10B981]/30 flex items-start gap-3.5">
-              <Info className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-              <div className="text-xs space-y-1 leading-relaxed">
-                <div className="text-sm font-bold text-[#065F46] dark:text-[#10B981]">
-                  Your Day Is On Target
-                </div>
-                <p className="text-[#4E5D52] dark:text-[#CBD5CE]">
-                  Calories, protein, Vitamin C, and daily cost are all in a healthy range.
-                </p>
+            <div className="rounded-2xl px-4 py-3.5 bg-[#10B981]/10 border border-[#10B981]/30 flex items-center gap-3">
+              <Info className="w-4 h-4 text-[#10B981] shrink-0" />
+              <div className="text-xs leading-snug">
+                <span className="font-bold text-[#065F46] dark:text-[#10B981]">
+                  Your Day Is On Target:{" "}
+                </span>
+                <span className="text-[#4E5D52] dark:text-[#CBD5CE]">
+                  Calories, protein, Vitamin C, and cost are all balanced.
+                </span>
+              </div>
+            </div>
+          ) : viewMode === "snapshot" ? (
+            <div className="rounded-2xl p-4 bg-white dark:bg-[#161D18] border border-black/[0.08] dark:border-white/[0.08] space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-[#111612] dark:text-[#F3F6F4]">
+                  Plate Checks ({alerts.length})
+                </span>
+                {alerts.length > 2 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllAlertsInSnapshot((v) => !v)}
+                    className="text-xs font-semibold text-[#10B981] hover:underline"
+                  >
+                    {showAllAlertsInSnapshot ? "Show fewer" : `Show all ${alerts.length}`}
+                  </button>
+                )}
+              </div>
+              <div className="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+                {(showAllAlertsInSnapshot ? alerts : alerts.slice(0, 2)).map((alert) => {
+                  const isCritical = alert.severity === "critical";
+                  const isWarning = alert.severity === "warning";
+                  const primarySwap = alert.swaps[0];
+                  return (
+                    <div key={alert.id} className="py-2.5 first:pt-1 last:pb-0 space-y-1.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-start gap-2 min-w-0">
+                          {isCritical ? (
+                            <AlertOctagon className="w-3.5 h-3.5 text-[#EF4444] shrink-0 mt-0.5" />
+                          ) : isWarning ? (
+                            <AlertTriangle className="w-3.5 h-3.5 text-[#F59E0B] shrink-0 mt-0.5" />
+                          ) : (
+                            <Info className="w-3.5 h-3.5 text-[#06B6D4] shrink-0 mt-0.5" />
+                          )}
+                          <div className="text-xs min-w-0">
+                            <span
+                              className={`font-semibold ${
+                                isCritical
+                                  ? "text-[#B91C1C] dark:text-[#EF4444]"
+                                  : isWarning
+                                    ? "text-[#B45309] dark:text-[#F59E0B]"
+                                    : "text-[#0E7490] dark:text-[#06B6D4]"
+                              }`}
+                            >
+                              {alert.title}
+                            </span>
+                            {alert.deltaText && (
+                              <span className="font-mono-num text-[#4E5D52] dark:text-[#A3B1A7] ml-1.5">
+                                · {alert.deltaText}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        {primarySwap && (
+                          <button
+                            type="button"
+                            onClick={() => onApplySwap(primarySwap)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#10B981]/12 text-[#065F46] dark:text-[#10B981] hover:bg-[#10B981]/20 shrink-0 whitespace-nowrap"
+                          >
+                            <ArrowLeftRight className="w-3 h-3" />
+                            <span>{primarySwap.label}</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           ) : (
@@ -604,172 +737,368 @@ export function PlateView({
           )}
         </div>
 
-        {/* Right Column: 3 Expandable Meal Cards */}
+        {/* Right Column: Snapshot Menu OR 3 Full Detail Meal Cards */}
         <div className="lg:col-span-7 space-y-5">
-          {(["breakfast", "lunch", "dinner"] as MealSlot[]).map((slot) => {
-            const entries = dayMeals[slot];
-            const stats = calcMealStats(entries);
-            const isOpen = expandedMeals[slot];
-            const meta = MEAL_META[slot];
-
-            return (
-              <div
-                key={slot}
-                className="rounded-3xl bg-white dark:bg-[#161D18] border border-black/[0.08] dark:border-white/[0.08] overflow-hidden"
-              >
-                <div className="p-5 flex items-center justify-between gap-4">
-                  <button
-                    type="button"
-                    onClick={() => toggleMeal(slot)}
-                    className="flex-1 text-left flex items-center justify-between gap-3 min-h-[44px]"
-                  >
-                    <div>
-                      <h2 className="text-base font-bold text-[#111612] dark:text-[#F3F6F4]">
-                        {meta.title}
-                      </h2>
-                      <div className="font-mono-num text-xs text-[#4E5D52] dark:text-[#A3B1A7] mt-1">
-                        {stats.kcal} kcal · {stats.protein}g protein · {stats.netCarbs}g net
-                        {stats.vitC > 0 ? ` · ${stats.vitC}mg Vit C` : ""} · KES {stats.cost}
-                      </div>
-                    </div>
-                    {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-[#4E5D52] dark:text-[#A3B1A7] shrink-0" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 text-[#4E5D52] dark:text-[#A3B1A7] shrink-0" />
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => openAddDrawer(slot)}
-                    aria-label={`Add food to ${meta.title}`}
-                    className="min-w-[44px] min-h-[44px] rounded-xl bg-[#10B981]/12 text-[#10B981] hover:bg-[#10B981]/20 flex items-center justify-center transition-colors shrink-0"
-                  >
-                    <Plus className="w-4 h-4" />
-                  </button>
+          {viewMode === "snapshot" ? (
+            <div className="rounded-3xl bg-white dark:bg-[#161D18] border border-black/[0.08] dark:border-white/[0.08] overflow-hidden divide-y divide-black/[0.08] dark:divide-white/[0.08]">
+              <div className="px-5 py-4 flex flex-wrap items-center justify-between gap-2 bg-black/[0.015] dark:bg-white/[0.02]">
+                <div>
+                  <h2 className="text-sm font-bold text-[#111612] dark:text-[#F3F6F4]">
+                    {selectedDay} Meal Snapshot
+                  </h2>
+                  <p className="text-[11px] text-[#4E5D52] dark:text-[#A3B1A7]">
+                    Tap any food row to adjust grams or switch to Full Details for all controls.
+                  </p>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("detailed")}
+                  className="text-xs font-semibold text-[#10B981] hover:underline whitespace-nowrap"
+                >
+                  Open full editor
+                </button>
+              </div>
 
-                {isOpen && (
-                  <div className="border-t border-black/[0.06] dark:border-white/[0.06] divide-y divide-black/[0.05] dark:divide-white/[0.05]">
+              {(["breakfast", "lunch", "dinner"] as MealSlot[]).map((slot) => {
+                const entries = dayMeals[slot];
+                const stats = calcMealStats(entries);
+                const meta = MEAL_META[slot];
+
+                return (
+                  <div key={slot} className="p-5 space-y-2.5">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-bold text-[#111612] dark:text-[#F3F6F4]">
+                          {meta.title}
+                        </h3>
+                        <div className="font-mono-num text-[11px] text-[#4E5D52] dark:text-[#A3B1A7] mt-0.5">
+                          {stats.kcal} kcal · {stats.protein}g P · {stats.netCarbs}g net
+                          {stats.vitC > 0 ? ` · ${stats.vitC}mg Vit C` : ""} · KES {stats.cost}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => openAddDrawer(slot)}
+                        aria-label={`Add food to ${meta.title}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#10B981]/12 text-[#10B981] hover:bg-[#10B981]/20 shrink-0 min-h-[34px]"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Add</span>
+                      </button>
+                    </div>
+
                     {entries.length === 0 ? (
-                      <div className="p-6 text-center text-xs text-[#4E5D52] dark:text-[#A3B1A7]">
-                        No foods added yet. Tap + to add Kenyan whole foods.
+                      <div className="text-xs text-[#4E5D52] dark:text-[#A3B1A7] py-1">
+                        No foods added yet. Tap Add above.
                       </div>
                     ) : (
-                      entries.map((entry) => {
-                        const food = foodsMap[entry.foodId];
-                        if (!food) return null;
-                        const r = entry.grams / 100;
-                        const itemNet = (food.net_carbs_g * r).toFixed(1);
-                        const itemProtein = (food.protein_g * r).toFixed(1);
-                        const itemVitC = Math.round(food.vit_c_mg * r);
-                        const itemKcal = Math.round(food.kcal * r);
-                        const itemCost = Math.round(
-                          getEffectiveItemCostKes(food, entry.grams, priceChannel, hasFridge)
-                        );
-                        const isFlagged = !food.is_anti_inflammatory || food.id === "white_ugali";
-                        const isSwiped = swipedItemId === entry.instanceId;
+                      <div className="divide-y divide-black/[0.04] dark:divide-white/[0.04]">
+                        {entries.map((entry) => {
+                          const food = foodsMap[entry.foodId];
+                          if (!food) return null;
+                          const r = entry.grams / 100;
+                          const itemKcal = Math.round(food.kcal * r);
+                          const itemProtein = (food.protein_g * r).toFixed(0);
+                          const itemNet = (food.net_carbs_g * r).toFixed(1);
+                          const itemCost = Math.round(
+                            getEffectiveItemCostKes(food, entry.grams, priceChannel, hasFridge)
+                          );
+                          const isFlagged =
+                            !food.is_anti_inflammatory || food.id === "white_ugali";
+                          const isEditing = editingItemId === entry.instanceId;
 
-                        return (
-                          <div
-                            key={entry.instanceId}
-                            onTouchStart={(e) => {
-                              touchStartX.current = e.touches[0].clientX;
-                            }}
-                            onTouchEnd={(e) => {
-                              if (touchStartX.current === null) return;
-                              const diff = touchStartX.current - e.changedTouches[0].clientX;
-                              if (diff > 48) setSwipedItemId(entry.instanceId);
-                              else if (diff < -30) setSwipedItemId(null);
-                              touchStartX.current = null;
-                            }}
-                            className={`px-5 py-4 transition-colors ${
-                              isFlagged ? "bg-[#EF4444]/[0.04]" : ""
-                            }`}
-                          >
-                            <div className="flex items-start justify-between gap-3">
-                              <div className="flex items-start gap-3 min-w-0">
-                                <div className="w-9 h-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.05] flex items-center justify-center shrink-0 mt-0.5">
-                                  <CategoryIcon category={food.category} foodId={food.id} />
-                                </div>
-                                <div className="min-w-0">
-                                  <div className="text-sm font-semibold text-[#111612] dark:text-[#F3F6F4] truncate">
-                                    {food.name}
-                                  </div>
-                                  <div className="font-mono-num text-xs text-[#4E5D52] dark:text-[#A3B1A7] mt-0.5">
-                                    {itemKcal} kcal · {itemNet}g net · {itemProtein}g P
-                                    {itemVitC >= 10 ? ` · ${itemVitC}mg Vit C` : ""} · KES {itemCost}
-                                  </div>
-                                </div>
-                              </div>
-
+                          return (
+                            <div key={entry.instanceId} className="py-1.5 first:pt-0.5 last:pb-0">
                               <button
                                 type="button"
-                                onClick={() => onDeleteEntry(slot, entry.instanceId)}
-                                aria-label={`Remove ${food.name}`}
-                                className={`min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center transition-colors shrink-0 ${
-                                  isSwiped
-                                    ? "bg-[#EF4444] text-white"
-                                    : "text-[#4E5D52] dark:text-[#A3B1A7] hover:text-[#EF4444] hover:bg-[#EF4444]/10"
-                                }`}
+                                onClick={() =>
+                                  setEditingItemId(isEditing ? null : entry.instanceId)
+                                }
+                                className="w-full py-1.5 flex items-center justify-between gap-3 text-left rounded-lg hover:bg-black/[0.025] dark:hover:bg-white/[0.025] px-1.5 -mx-1.5 transition-colors"
                               >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            </div>
-
-                            <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5">
-                              <div className="inline-flex items-center rounded-xl bg-black/[0.04] dark:bg-white/[0.05] border border-black/[0.07] dark:border-white/[0.08]">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    onUpdateGrams(slot, entry.instanceId, Math.max(5, entry.grams - 10))
-                                  }
-                                  aria-label={`Decrease ${food.name} by 10g`}
-                                  className="px-2.5 py-1.5 min-h-[38px] min-w-[38px] flex items-center justify-center text-[#4E5D52] dark:text-[#A3B1A7] hover:text-[#111612] dark:hover:text-[#F3F6F4]"
-                                >
-                                  <Minus className="w-3.5 h-3.5" />
-                                </button>
-                                <span className="font-mono-num text-xs font-bold px-2.5 text-[#111612] dark:text-[#F3F6F4] min-w-[56px] text-center">
-                                  {entry.grams}g
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    onUpdateGrams(slot, entry.instanceId, Math.min(600, entry.grams + 10))
-                                  }
-                                  aria-label={`Increase ${food.name} by 10g`}
-                                  className="px-2.5 py-1.5 min-h-[38px] min-w-[38px] flex items-center justify-center text-[#4E5D52] dark:text-[#A3B1A7] hover:text-[#111612] dark:hover:text-[#F3F6F4]"
-                                >
-                                  <Plus className="w-3.5 h-3.5" />
-                                </button>
-                              </div>
-
-                              <div className="flex items-center gap-1.5">
-                                {PRESET_GRAMS.map((preset) => (
-                                  <button
-                                    key={preset}
-                                    type="button"
-                                    onClick={() => onUpdateGrams(slot, entry.instanceId, preset)}
-                                    className={`font-mono-num px-3 py-1.5 rounded-lg text-xs font-medium transition-colors min-h-[36px] ${
-                                      entry.grams === preset
-                                        ? "bg-[#10B981]/20 text-[#059669] dark:text-[#10B981]"
-                                        : "bg-black/[0.03] dark:bg-white/[0.03] text-[#4E5D52] dark:text-[#A3B1A7] hover:text-[#111612] dark:hover:text-[#F3F6F4]"
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <span
+                                    className={`text-xs font-medium truncate ${
+                                      isFlagged
+                                        ? "text-[#B91C1C] dark:text-[#EF4444]"
+                                        : "text-[#111612] dark:text-[#F3F6F4]"
                                     }`}
                                   >
-                                    {preset}g
-                                  </button>
-                                ))}
-                              </div>
+                                    {food.name}
+                                  </span>
+                                  {isFlagged && (
+                                    <span className="text-[10px] font-semibold text-[#EF4444] shrink-0">
+                                      Swap
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="font-mono-num text-xs text-[#4E5D52] dark:text-[#A3B1A7] shrink-0 whitespace-nowrap">
+                                  <span className="font-semibold text-[#111612] dark:text-[#F3F6F4]">
+                                    {entry.grams}g
+                                  </span>
+                                  <span className="hidden sm:inline">
+                                    {" "}
+                                    · {itemKcal} kcal · {itemProtein}g P · {itemNet}g net
+                                  </span>
+                                  <span> · KES {itemCost}</span>
+                                </div>
+                              </button>
+
+                              {isEditing && (
+                                <div className="mt-1.5 mb-1 flex flex-wrap items-center justify-between gap-2 pl-1.5">
+                                  <div className="inline-flex items-center rounded-lg bg-black/[0.04] dark:bg-white/[0.05] border border-black/[0.07] dark:border-white/[0.08]">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        onUpdateGrams(
+                                          slot,
+                                          entry.instanceId,
+                                          Math.max(5, entry.grams - 10)
+                                        )
+                                      }
+                                      aria-label={`Decrease ${food.name} by 10g`}
+                                      className="px-2.5 py-1 min-h-[34px] flex items-center justify-center text-[#4E5D52] dark:text-[#A3B1A7]"
+                                    >
+                                      <Minus className="w-3 h-3" />
+                                    </button>
+                                    <span className="font-mono-num text-xs font-bold px-2 text-[#111612] dark:text-[#F3F6F4]">
+                                      {entry.grams}g
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        onUpdateGrams(
+                                          slot,
+                                          entry.instanceId,
+                                          Math.min(600, entry.grams + 10)
+                                        )
+                                      }
+                                      aria-label={`Increase ${food.name} by 10g`}
+                                      className="px-2.5 py-1 min-h-[34px] flex items-center justify-center text-[#4E5D52] dark:text-[#A3B1A7]"
+                                    >
+                                      <Plus className="w-3 h-3" />
+                                    </button>
+                                  </div>
+                                  <div className="flex items-center gap-1.5">
+                                    {[100, 150, 200].map((preset) => (
+                                      <button
+                                        key={preset}
+                                        type="button"
+                                        onClick={() =>
+                                          onUpdateGrams(slot, entry.instanceId, preset)
+                                        }
+                                        className={`font-mono-num px-2 py-1 rounded-md text-[11px] font-medium min-h-[32px] ${
+                                          entry.grams === preset
+                                            ? "bg-[#10B981]/20 text-[#059669] dark:text-[#10B981]"
+                                            : "bg-black/[0.04] dark:bg-white/[0.05] text-[#4E5D52] dark:text-[#A3B1A7]"
+                                        }`}
+                                      >
+                                        {preset}g
+                                      </button>
+                                    ))}
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        onDeleteEntry(slot, entry.instanceId);
+                                        setEditingItemId(null);
+                                      }}
+                                      aria-label={`Remove ${food.name}`}
+                                      className="p-1.5 rounded-md text-[#EF4444] hover:bg-[#EF4444]/10 min-h-[32px] min-w-[32px] flex items-center justify-center"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
                             </div>
-                          </div>
-                        );
-                      })
+                          );
+                        })}
+                      </div>
                     )}
                   </div>
-                )}
-              </div>
-            );
-          })}
+                );
+              })}
+            </div>
+          ) : (
+            (
+              ["breakfast", "lunch", "dinner"] as MealSlot[]
+            ).map((slot) => {
+              const entries = dayMeals[slot];
+              const stats = calcMealStats(entries);
+              const isOpen = expandedMeals[slot];
+              const meta = MEAL_META[slot];
+
+              return (
+                <div
+                  key={slot}
+                  className="rounded-3xl bg-white dark:bg-[#161D18] border border-black/[0.08] dark:border-white/[0.08] overflow-hidden"
+                >
+                  <div className="p-5 flex items-center justify-between gap-4">
+                    <button
+                      type="button"
+                      onClick={() => toggleMeal(slot)}
+                      className="flex-1 text-left flex items-center justify-between gap-3 min-h-[44px]"
+                    >
+                      <div>
+                        <h2 className="text-base font-bold text-[#111612] dark:text-[#F3F6F4]">
+                          {meta.title}
+                        </h2>
+                        <div className="font-mono-num text-xs text-[#4E5D52] dark:text-[#A3B1A7] mt-1">
+                          {stats.kcal} kcal · {stats.protein}g protein · {stats.netCarbs}g net
+                          {stats.vitC > 0 ? ` · ${stats.vitC}mg Vit C` : ""} · KES {stats.cost}
+                        </div>
+                      </div>
+                      {isOpen ? (
+                        <ChevronUp className="w-4 h-4 text-[#4E5D52] dark:text-[#A3B1A7] shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4 text-[#4E5D52] dark:text-[#A3B1A7] shrink-0" />
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => openAddDrawer(slot)}
+                      aria-label={`Add food to ${meta.title}`}
+                      className="min-w-[44px] min-h-[44px] rounded-xl bg-[#10B981]/12 text-[#10B981] hover:bg-[#10B981]/20 flex items-center justify-center transition-colors shrink-0"
+                    >
+                      <Plus className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {isOpen && (
+                    <div className="border-t border-black/[0.06] dark:border-white/[0.06] divide-y divide-black/[0.05] dark:divide-white/[0.05]">
+                      {entries.length === 0 ? (
+                        <div className="p-6 text-center text-xs text-[#4E5D52] dark:text-[#A3B1A7]">
+                          No foods added yet. Tap + to add Kenyan whole foods.
+                        </div>
+                      ) : (
+                        entries.map((entry) => {
+                          const food = foodsMap[entry.foodId];
+                          if (!food) return null;
+                          const r = entry.grams / 100;
+                          const itemNet = (food.net_carbs_g * r).toFixed(1);
+                          const itemProtein = (food.protein_g * r).toFixed(1);
+                          const itemVitC = Math.round(food.vit_c_mg * r);
+                          const itemKcal = Math.round(food.kcal * r);
+                          const itemCost = Math.round(
+                            getEffectiveItemCostKes(food, entry.grams, priceChannel, hasFridge)
+                          );
+                          const isFlagged =
+                            !food.is_anti_inflammatory || food.id === "white_ugali";
+                          const isSwiped = swipedItemId === entry.instanceId;
+
+                          return (
+                            <div
+                              key={entry.instanceId}
+                              onTouchStart={(e) => {
+                                touchStartX.current = e.touches[0].clientX;
+                              }}
+                              onTouchEnd={(e) => {
+                                if (touchStartX.current === null) return;
+                                const diff = touchStartX.current - e.changedTouches[0].clientX;
+                                if (diff > 48) setSwipedItemId(entry.instanceId);
+                                else if (diff < -30) setSwipedItemId(null);
+                                touchStartX.current = null;
+                              }}
+                              className={`px-5 py-4 transition-colors ${
+                                isFlagged ? "bg-[#EF4444]/[0.04]" : ""
+                              }`}
+                            >
+                              <div className="flex items-start justify-between gap-3">
+                                <div className="flex items-start gap-3 min-w-0">
+                                  <div className="w-9 h-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.05] flex items-center justify-center shrink-0 mt-0.5">
+                                    <CategoryIcon category={food.category} foodId={food.id} />
+                                  </div>
+                                  <div className="min-w-0">
+                                    <div className="text-sm font-semibold text-[#111612] dark:text-[#F3F6F4] truncate">
+                                      {food.name}
+                                    </div>
+                                    <div className="font-mono-num text-xs text-[#4E5D52] dark:text-[#A3B1A7] mt-0.5">
+                                      {itemKcal} kcal · {itemNet}g net · {itemProtein}g P
+                                      {itemVitC >= 10 ? ` · ${itemVitC}mg Vit C` : ""} · KES{" "}
+                                      {itemCost}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={() => onDeleteEntry(slot, entry.instanceId)}
+                                  aria-label={`Remove ${food.name}`}
+                                  className={`min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center transition-colors shrink-0 ${
+                                    isSwiped
+                                      ? "bg-[#EF4444] text-white"
+                                      : "text-[#4E5D52] dark:text-[#A3B1A7] hover:text-[#EF4444] hover:bg-[#EF4444]/10"
+                                  }`}
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
+
+                              <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5">
+                                <div className="inline-flex items-center rounded-xl bg-black/[0.04] dark:bg-white/[0.05] border border-black/[0.07] dark:border-white/[0.08]">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      onUpdateGrams(
+                                        slot,
+                                        entry.instanceId,
+                                        Math.max(5, entry.grams - 10)
+                                      )
+                                    }
+                                    aria-label={`Decrease ${food.name} by 10g`}
+                                    className="px-2.5 py-1.5 min-h-[38px] min-w-[38px] flex items-center justify-center text-[#4E5D52] dark:text-[#A3B1A7] hover:text-[#111612] dark:hover:text-[#F3F6F4]"
+                                  >
+                                    <Minus className="w-3.5 h-3.5" />
+                                  </button>
+                                  <span className="font-mono-num text-xs font-bold px-2.5 text-[#111612] dark:text-[#F3F6F4] min-w-[56px] text-center">
+                                    {entry.grams}g
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      onUpdateGrams(
+                                        slot,
+                                        entry.instanceId,
+                                        Math.min(600, entry.grams + 10)
+                                      )
+                                    }
+                                    aria-label={`Increase ${food.name} by 10g`}
+                                    className="px-2.5 py-1.5 min-h-[38px] min-w-[38px] flex items-center justify-center text-[#4E5D52] dark:text-[#A3B1A7] hover:text-[#111612] dark:hover:text-[#F3F6F4]"
+                                  >
+                                    <Plus className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+
+                                <div className="flex items-center gap-1.5">
+                                  {PRESET_GRAMS.map((preset) => (
+                                    <button
+                                      key={preset}
+                                      type="button"
+                                      onClick={() =>
+                                        onUpdateGrams(slot, entry.instanceId, preset)
+                                      }
+                                      className={`font-mono-num px-3 py-1.5 rounded-lg text-xs font-medium transition-colors min-h-[36px] ${
+                                        entry.grams === preset
+                                          ? "bg-[#10B981]/20 text-[#059669] dark:text-[#10B981]"
+                                          : "bg-black/[0.03] dark:bg-white/[0.03] text-[#4E5D52] dark:text-[#A3B1A7] hover:text-[#111612] dark:hover:text-[#F3F6F4]"
+                                      }`}
+                                    >
+                                      {preset}g
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )}
         </div>
       </div>
 
